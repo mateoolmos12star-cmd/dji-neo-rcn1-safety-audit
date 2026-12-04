@@ -54,6 +54,7 @@ establish general hardware failsafe behavior.
 - [Documented results and limitations](docs/VALIDATION.md)
 - [Publication checks](docs/RELEASE-VALIDATION.md)
 - [Public snapshot provenance](docs/PUBLIC-SNAPSHOT.md)
+- [RC-N1 / Neo 2 continuity and safety audit](docs/RCN1-NEO2-CONTINUIDAD.md)
 - [Candidate OpenDeviceDB record](docs/opendevicedb/dji-neo-2.yaml)
 - [Attribution](ATTRIBUTION.md)
 
