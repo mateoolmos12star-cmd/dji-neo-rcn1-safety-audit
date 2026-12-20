@@ -60,18 +60,22 @@ establish general hardware failsafe behavior.
 
 ## Credits and project origins
 
-This project builds upon the research and development published in
+This repository contains the Neo 2 client source and protocol implementation
+published upstream in
 [dji-neo2-lan-client](https://github.com/smichea/dji-neo2-lan-client),
-originally developed by Sébastien Michea.
+originally developed by Sébastien Michea and distributed under the MIT license.
 
-The RC-N1 hardware investigation, Linux USB communication analysis, stick
-channel mapping, normalization, virtual-joystick integration, independent
-safety gate, offline tests and related safety documentation were developed
-independently by Harrison Mateo Olmos Forero.
+Harrison Mateo Olmos Forero independently conducted the RC-N1 hardware
+investigation, Linux USB communication analysis, stick channel mapping and
+calibration, and developed a separate local adapter, safety gate and offline
+tests. Those RC-N1-specific modules are not included in this repository.
 
-Upstream work and independent RC-N1 research are acknowledged separately.
-The upstream project is MIT-licensed; see [LICENSE](LICENSE) and
-[Attribution](ATTRIBUTION.md).
+A separate prototype maps RC-N1 axes to the upstream `virtual_joystick()`
+serializer and checks packet encoding in memory only. It is not integrated
+with the Neo 2 network transport; no RC-N1-to-aircraft command transmission
+has been implemented or validated. Acknowledgements and source origins are
+listed separately in [Attribution](ATTRIBUTION.md). See [LICENSE](LICENSE)
+for license terms.
 
 This is an interoperability research client. It does not replace the stock
 firmware. Initial vendor activation/account requirements on a new device
