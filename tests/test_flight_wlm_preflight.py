@@ -74,6 +74,68 @@ def test_landing_has_priority_over_pending_mode_follow_without_dropping_follow_r
     send(link,2.03,'wlm_link_follow_reply')
 
 
+def test_stale_peer_rejects_pending_ordinary_control_and_expired_landing():
+    link=committed_link()
+    channel=link.flight_channel
+    channel.submit_action(FlightAction.TAKEOFF,expires_at=2.2)
+    outgoing=link.next_packet(2.01)
+    assert outgoing.kind=='wlm_link_flight'
+    assert unpack_forwarded(outgoing.packet.payload).packet.payload==b'\1'
+
+    state=link.snapshot(4)
+    assert state['peer_beacon_stale']
+    assert link.peer_stale
+    assert not channel.snapshot()['ordinary_control_ready']
+    assert not link.flight_send_allowed(outgoing.sequence,4)
+    assert link.pending is None
+    assert channel.snapshot()['sent_count']==0
+
+    landing_link=committed_link()
+    landing_channel=landing_link.flight_channel
+    landing_channel.submit_landing(expires_at=2.2)
+    neutral=landing_link.next_packet(2.01)
+    assert neutral.kind=='wlm_link_flight'
+    neutral_inner=unpack_forwarded(neutral.packet.payload).packet
+    assert (neutral_inner.cmd_set,neutral_inner.cmd_id)==(1,10)
+    neutral_word=int.from_bytes(neutral_inner.payload[2:10],'little')
+    assert neutral_word & (1<<62)
+    assert landing_link.flight_send_allowed(neutral.sequence,2.01)
+    landing_link.sent(neutral.kind,2.01)
+
+    land=landing_link.next_packet(2.02)
+    assert land.kind=='wlm_link_flight'
+    assert unpack_forwarded(land.packet.payload).packet.payload==b'\2'
+    assert landing_link.flight_send_allowed(land.sequence,2.02)
+    assert landing_link.snapshot(4)['peer_beacon_stale']
+    assert not landing_link.flight_send_allowed(land.sequence,4)
+    assert landing_link.pending is None
+    assert landing_channel.snapshot()['sent_count']==1
+
+
+def test_same_generation_peer_recovery_restores_ordinary_control():
+    link=committed_link()
+    channel=link.flight_channel
+    stale_presence=link.next_packet(4)
+    assert stale_presence.kind=='wlm_link_presence'
+    link.sent(stale_presence.kind,4)
+    assert link.peer_stale
+    assert not channel.snapshot()['ordinary_control_ready']
+
+    recovery_beacon=replace(link.peer_beacon,
+        forwarding_source_hash=link.read.peer_hash,
+        forwarding_destination_hash=link.identity.wlm_device_hash)
+    link.on_beacon(recovery_beacon,4.01)
+
+    assert not link.peer_stale
+    assert link.snapshot(4.01)['reason'] is None
+    assert channel.snapshot()['ordinary_control_ready']
+    channel.submit_action(FlightAction.TAKEOFF,expires_at=4.2)
+    outgoing=link.next_packet(4.02)
+    assert outgoing.kind=='wlm_link_flight'
+    assert unpack_forwarded(outgoing.packet.payload).packet.payload==b'\1'
+    assert link.flight_send_allowed(outgoing.sequence,4.02)
+
+
 def pending_action(link):
     intent=link.flight_channel.submit_action(FlightAction.TAKEOFF,expires_at=2.2)
     outgoing=link.next_packet(2.01)
