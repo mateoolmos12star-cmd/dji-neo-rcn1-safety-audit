@@ -56,3 +56,21 @@ scanned for private device addresses and domains.
 - No device or aircraft was connected for these checks. The review and
   remaining coverage are summarized in
   [the RC-N1 / Neo 2 audit](RCN1-NEO2-CONTINUIDAD.md).
+
+## Post-publication verification — 2026-12-20
+
+- `.venv/bin/python -m pytest -q tests/test_flight_wlm_preflight.py`:
+  **24 passed, 0 failed, 0 skipped** in 0.19 seconds.
+- `.venv/bin/python -m pytest -q tests/test_flight_channel.py tests/test_wlm_link.py tests/test_wlm_camera_reconnect.py`:
+  **80 passed, 0 failed, 0 skipped** in 5.10 seconds.
+- Across these two non-overlapping test commands: **104 passed, 0 failed,
+  0 skipped**. The tests use simulated links and localhost fixtures; no RC-N1
+  or Neo 2 was connected and no flight command was transmitted.
+- The full suite was not run or recollected during this check. The previous
+  2026-12-19 collection recorded 2,970 tests and 8 collection errors due to
+  missing optional `numpy` and `spatial_capture` dependencies.
+- The new stale-peer WLM test rejects pending ordinary control and a LAND
+  whose deadline has expired. It does not isolate whether a still-valid LAND
+  is permitted after the peer becomes stale. Same-generation peer recovery is
+  now covered by an offline regression test. See the
+  [RC-N1 / Neo 2 audit](RCN1-NEO2-CONTINUIDAD.md) for details and limits.
