@@ -58,6 +58,21 @@ establish general hardware failsafe behavior.
 - [Candidate OpenDeviceDB record](docs/opendevicedb/dji-neo-2.yaml)
 - [Attribution](ATTRIBUTION.md)
 
+## Credits and project origins
+
+This project builds upon the research and development published in
+[dji-neo2-lan-client](https://github.com/smichea/dji-neo2-lan-client),
+originally developed by Sébastien Michea.
+
+The RC-N1 hardware investigation, Linux USB communication analysis, stick
+channel mapping, normalization, virtual-joystick integration, independent
+safety gate, offline tests and related safety documentation were developed
+independently by Harrison Mateo Olmos Forero.
+
+Upstream work and independent RC-N1 research are acknowledged separately.
+The upstream project is MIT-licensed; see [LICENSE](LICENSE) and
+[Attribution](ATTRIBUTION.md).
+
 This is an interoperability research client. It does not replace the stock
 firmware. Initial vendor activation/account requirements on a new device
 have not been established.
