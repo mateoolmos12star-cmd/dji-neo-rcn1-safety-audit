@@ -44,3 +44,15 @@ cover the owner, controller, flight channel, connection, web page, programs,
 sessions, proximity and translation profile. The full suite was not
 qualified. During publication, no aircraft was operated, and the files were
 scanned for private device addresses and domains.
+
+## Review update — 2026-12-19
+
+- Offline flight/WLM regression tests: **78 passed** across
+  `test_flight_channel.py`, `test_flight_wlm_preflight.py` and
+  `test_wlm_link.py`.
+- Full-suite collection found **2,970 tests** and **8 collection errors**
+  because optional modules `numpy` and `spatial_capture` are not installed in
+  the current environment. The full suite was not run.
+- No device or aircraft was connected for these checks. The review and
+  remaining coverage are summarized in
+  [the RC-N1 / Neo 2 audit](RCN1-NEO2-CONTINUIDAD.md).
